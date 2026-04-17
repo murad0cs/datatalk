@@ -1,0 +1,12 @@
+[
+  {
+    "correction": "are you sure? shouldn't it be Camembert Pierrot?",
+    "context": "The **3rd highest revenue product** is **Raclette Courdavault**, with a total revenue of approximately **$71,155.70**.",
+    "validated": true
+  },
+  {
+    "correction": "no, the middle one should be nancy",
+    "context": "The top 5 employees by the number of orders handled are:\n\n1. **Margaret Peacock** with **156** orders.\n2. **Janet Leverling** with **127** orders.\n3. **Nancy Davolio** with **123** orders.\n4. **Laura ",
+    "validated": true
+  }
+]

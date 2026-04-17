@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-white text-gray-900 antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-200 rounded-full; }
+
+.prose-chat p { @apply mb-2 leading-relaxed; }
+.prose-chat ul { @apply ml-4 mb-2 list-disc; }
+.prose-chat ol { @apply ml-4 mb-2 list-decimal; }
+.prose-chat li { @apply mb-1; }
+.prose-chat strong { @apply font-semibold; }
+.prose-chat code {
+  @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-[13px] font-mono;
+}
+.prose-chat pre {
+  @apply bg-gray-900 text-gray-100 p-3 rounded-lg overflow-x-auto my-2 text-[13px];
+}
+.prose-chat pre code { @apply bg-transparent text-gray-100 p-0; }
+.prose-chat table { @apply w-full border-collapse my-2 text-sm; }
+.prose-chat th { @apply bg-gray-50 border border-gray-200 px-3 py-1.5 text-left font-medium; }
+.prose-chat td { @apply border border-gray-200 px-3 py-1.5; }
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+.thinking-dot {
+  animation: dot-pulse 1.4s infinite ease-in-out both;
+}
+.thinking-dot:nth-child(1) { animation-delay: 0s; }
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }

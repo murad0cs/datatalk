@@ -1,0 +1,11 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+google-genai==1.14.0
+groq==0.25.0
+openai==1.55.0
+anthropic==0.39.0
+psycopg2-binary==2.9.10
+python-dotenv==1.0.1
+pydantic==2.9.2
+pydantic-settings==2.7.1
+sse-starlette==1.8.2

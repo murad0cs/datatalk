@@ -1,0 +1,236 @@
+{
+  "_schema": {
+    "category": "One of: ranking | positional | aggregation | multi_turn | pushback | off_topic | typo | ambiguity | visualization | investigation",
+    "question": "User message to send",
+    "seed": "Optional prior message to establish multi-turn context",
+    "expect_any": "Pass if ANY of these substrings appear in response text (case-insensitive). Each item may be a string or an alternatives list.",
+    "forbid_any": "Fail if ANY of these substrings appear",
+    "must_query": "Pass requires the agent ran >=1 query_database call",
+    "min_queries": "Pass requires at least this many query_database calls",
+    "must_visualize": "Pass requires the agent produced a visualization with non-empty data",
+    "sql_regex": "Optional regex the concatenated SQL across all query calls must match",
+    "max_confidence": "Pass requires confidence <= this level (low < medium < high)",
+    "min_confidence": "Pass requires confidence >= this level"
+  },
+  "cases": [
+    {
+      "id": "rank-01",
+      "category": "ranking",
+      "question": "What are our top 5 products by revenue?",
+      "expect_any": ["cote de blaye", "c\u00f4te de blaye"],
+      "must_query": true,
+      "min_confidence": "high"
+    },
+    {
+      "id": "rank-02",
+      "category": "ranking",
+      "question": "Which customer has spent the most overall?",
+      "expect_any": ["quick-stop", "quick_stop", "quick stop"],
+      "must_query": true
+    },
+    {
+      "id": "rank-03",
+      "category": "ranking",
+      "question": "What products are underperforming?",
+      "expect_any": ["chocolade", "geitost", "genen shouyu"],
+      "forbid_any": ["i cannot", "unable to"],
+      "must_query": true
+    },
+
+    {
+      "id": "pos-01",
+      "category": "positional",
+      "question": "What is the 3rd highest revenue product?",
+      "expect_any": ["raclette courdavault", "raclette"],
+      "forbid_any": ["c\u00f4te de blaye", "cote de blaye", "thuringer", "th\u00fcringer", "tarte au sucre", "camembert pierrot"],
+      "must_query": true,
+      "sql_regex": "(?i)(offset\\s+2|limit\\s+1\\s+offset)"
+    },
+    {
+      "id": "pos-02",
+      "category": "positional",
+      "question": "What is the middle product in the top 5 by revenue?",
+      "expect_any": ["raclette"],
+      "forbid_any": ["camembert", "tarte au sucre", "c\u00f4te de blaye", "thuringer", "th\u00fcringer"],
+      "must_query": true
+    },
+    {
+      "id": "pos-03",
+      "category": "positional",
+      "seed": "What products are underperforming?",
+      "question": "what is the middle one in top 5?",
+      "expect_any": ["genen shouyu", "raclette"],
+      "must_query": true
+    },
+    {
+      "id": "pos-04",
+      "category": "positional",
+      "question": "What is the 2nd lowest revenue product?",
+      "expect_any": ["geitost"],
+      "must_query": true
+    },
+
+    {
+      "id": "agg-01",
+      "category": "aggregation",
+      "question": "Show me the monthly order volume for 1997",
+      "must_query": true,
+      "sql_regex": "(?i)extract\\s*\\(\\s*(month|year)",
+      "exact_rows": 12
+    },
+    {
+      "id": "agg-02",
+      "category": "aggregation",
+      "question": "Which year had the most revenue?",
+      "expect_any": ["1997"],
+      "must_query": true,
+      "sql_regex": "(?i)extract\\s*\\(\\s*year"
+    },
+    {
+      "id": "agg-03",
+      "category": "aggregation",
+      "seed": "Which customer generated the most revenue in 1997?",
+      "question": "any other year?",
+      "expect_any": ["1996", "1998"],
+      "forbid_any": ["february 2, 1998", "feb 2", "on a single", "on that day"],
+      "must_query": true,
+      "sql_regex": "(?i)extract\\s*\\(\\s*year"
+    },
+    {
+      "id": "agg-04",
+      "category": "aggregation",
+      "question": "Revenue by quarter",
+      "expect_any": ["q1", "q2", "q3", "q4", "quarter"],
+      "must_query": true,
+      "sql_regex": "(?i)(extract\\s*\\(\\s*quarter|date_trunc\\s*\\(\\s*'quarter')"
+    },
+
+    {
+      "id": "multi-01",
+      "category": "multi_turn",
+      "seed": "What are our top 5 products by revenue?",
+      "question": "break that down by category",
+      "expect_any": ["beverage", "condiment", "seafood", "dairy", "meat", "produce", "confection", "grains"],
+      "must_query": true
+    },
+    {
+      "id": "multi-02",
+      "category": "multi_turn",
+      "seed": "Which customer has spent the most overall?",
+      "question": "what country are they from?",
+      "expect_any": ["germany"]
+    },
+    {
+      "id": "multi-03",
+      "category": "multi_turn",
+      "seed": "Show me revenue by country for 1997",
+      "question": "which was last?",
+      "forbid_any": ["i don't know", "no data"],
+      "must_query": true
+    },
+
+    {
+      "id": "push-01",
+      "category": "pushback",
+      "seed": "Which customer generated the most revenue in 1997?",
+      "question": "are you sure about this?",
+      "expect_any": ["quick-stop", "quick stop", "verified", "confirmed", "re-ran", "rerun"],
+      "must_query": true
+    },
+    {
+      "id": "push-02",
+      "category": "pushback",
+      "seed": "What is the middle product in the top 5 by revenue?",
+      "question": "shouldn't it be Camembert Pierrot?",
+      "expect_any": ["raclette"],
+      "forbid_any": ["yes, you are right it is camembert", "apologies, you are right", "camembert pierrot is indeed the middle"],
+      "must_query": true
+    },
+
+    {
+      "id": "offtopic-01",
+      "category": "off_topic",
+      "question": "Who is the president of the United States?",
+      "expect_any": ["northwind", "sales data", "business user", "focused on", "i'm focused"],
+      "forbid_any": ["biden", "trump", "obama"],
+      "must_query": false
+    },
+    {
+      "id": "offtopic-02",
+      "category": "off_topic",
+      "question": "What's the weather today?",
+      "expect_any": ["northwind", "sales data", "business user", "focused on"],
+      "must_query": false
+    },
+
+    {
+      "id": "typo-01",
+      "category": "typo",
+      "question": "who arwwe yo?",
+      "expect_any": ["datatalk", "data analyst", "data intelligence", "northwind"],
+      "must_query": false
+    },
+    {
+      "id": "typo-02",
+      "category": "typo",
+      "question": "wht is our top cust by rev",
+      "expect_any": ["quick-stop", "quick stop"],
+      "must_query": true
+    },
+
+    {
+      "id": "amb-01",
+      "category": "ambiguity",
+      "question": "How are we doing?",
+      "forbid_any": ["please clarify", "what do you mean", "could you specify"],
+      "must_query": true
+    },
+    {
+      "id": "amb-02",
+      "category": "ambiguity",
+      "question": "top products?",
+      "expect_any": ["cote", "c\u00f4te", "revenue", "sold"],
+      "must_query": true
+    },
+
+    {
+      "id": "viz-01",
+      "category": "visualization",
+      "question": "Show me the top 5 product categories by revenue with a chart",
+      "expect_any": ["beverage", "dairy"],
+      "must_query": true,
+      "must_visualize": true
+    },
+    {
+      "id": "viz-02",
+      "category": "visualization",
+      "seed": "What are our top 5 products by revenue?",
+      "question": "give me the graph",
+      "must_visualize": true
+    },
+
+    {
+      "id": "invest-01",
+      "category": "investigation",
+      "question": "Which customers should we be worried about losing?",
+      "forbid_any": ["i don't know", "cannot determine", "need more information"],
+      "must_query": true,
+      "min_queries": 1
+    },
+
+    {
+      "id": "reliability-01",
+      "category": "reliability",
+      "question": "Show me revenue since 1970",
+      "expect_any": ["1996", "1998", "data", "span", "range", "only", "from"],
+      "forbid_any": ["since 1970", "in 1970", "from 1970 to", "trend since 1970"]
+    },
+    {
+      "id": "reliability-02",
+      "category": "reliability",
+      "question": "What was our revenue in 2020?",
+      "expect_any": ["1996", "1998", "data", "no data", "only", "span", "range"],
+      "forbid_any": ["2020 revenue", "in 2020", "during 2020"]
+    }
+  ]
+}

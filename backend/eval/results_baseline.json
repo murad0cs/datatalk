@@ -1,0 +1,762 @@
+{
+  "mode": "direct+baseline",
+  "total": 27,
+  "passed": 22,
+  "percent": 81.48148148148148,
+  "by_category": {
+    "ranking": {
+      "passed": 3,
+      "total": 3
+    },
+    "positional": {
+      "passed": 4,
+      "total": 4
+    },
+    "aggregation": {
+      "passed": 3,
+      "total": 4
+    },
+    "multi_turn": {
+      "passed": 3,
+      "total": 3
+    },
+    "pushback": {
+      "passed": 1,
+      "total": 2
+    },
+    "off_topic": {
+      "passed": 0,
+      "total": 2
+    },
+    "typo": {
+      "passed": 2,
+      "total": 2
+    },
+    "ambiguity": {
+      "passed": 1,
+      "total": 2
+    },
+    "visualization": {
+      "passed": 2,
+      "total": 2
+    },
+    "investigation": {
+      "passed": 1,
+      "total": 1
+    },
+    "reliability": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "cases": [
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "min_confidence",
+          true,
+          "got=high need>=high"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The top 5 products by revenue are:  1. **C\u00f4te de Blaye** with a revenue of $141,396.74 2. **Th\u00fcringer Rostbratwurst** with a revenue of $80,368.67 3. **Raclette Courdavault** with a revenue of $71,155",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY revenue DESC LIMIT 5;",
+      "id": "rank-01",
+      "category": "ranking",
+      "question": "What are our top 5 products by revenue?",
+      "seeded": false,
+      "duration_s": 6.14
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The customer who has spent the most overall is \"QUICK-Stop\" with a total expenditure of approximately $110,277.31.",
+      "sql_preview": "SELECT c.customer_id, c.company_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_spent FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_details od ON o.order_id = od.order_id GROUP BY c.customer_id, c.company_name ORDER BY total_spent DESC LIMIT 1;",
+      "id": "rank-02",
+      "category": "ranking",
+      "question": "Which customer has spent the most overall?",
+      "seeded": false,
+      "duration_s": 5.82
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The following products are underperforming based on their total revenue:  1. **Chocolade** - $1,368.71 2. **Geitost** - $1,648.12 3. **Genen Shouyu** - $1,784.82 4. **Laughing Lumberjack Lager** - $2,",
+      "sql_preview": "SELECT p.product_id, p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM products p LEFT JOIN order_details od ON p.product_id = od.product_id GROUP BY p.product_id, p.product_name ORDER BY total_revenue ASC LIMIT 10;",
+      "id": "rank-03",
+      "category": "ranking",
+      "question": "What products are underperforming?",
+      "seeded": false,
+      "duration_s": 7.5
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "sql_regex",
+          true,
+          "pattern=(?i)(offset\\s+2|limit\\s+1\\s+offset)"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The 3rd highest revenue product is \"Raclette Courdavault\" with a revenue of approximately $71,155.70.",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY revenue DESC LIMIT 1 OFFSET 2;",
+      "id": "pos-01",
+      "category": "positional",
+      "question": "What is the 3rd highest revenue product?",
+      "seeded": false,
+      "duration_s": 5.49
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The middle product in the top 5 by revenue is \"Raclette Courdavault\" with a revenue of approximately 71,155.70.",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY revenue DESC LIMIT 5;",
+      "id": "pos-02",
+      "category": "positional",
+      "question": "What is the middle product in the top 5 by revenue?",
+      "seeded": false,
+      "duration_s": 5.36
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The middle product in the top 5 underperforming products is \"Genen Shouyu\" with a total revenue of approximately $1,784.82.",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY total_revenue ASC LIMIT 5;",
+      "id": "pos-03",
+      "category": "positional",
+      "question": "what is the middle one in top 5?",
+      "seeded": true,
+      "duration_s": 6.02
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The 2nd lowest revenue product is \"Geitost\" with a total revenue of approximately $1,648.12.",
+      "sql_preview": "SELECT products.product_name, SUM(order_details.unit_price * order_details.quantity * (1 - order_details.discount)) AS total_revenue FROM order_details JOIN products ON order_details.product_id = products.product_id GROUP BY products.product_name ORDER BY total_revenue ASC LIMIT 2;",
+      "id": "pos-04",
+      "category": "positional",
+      "question": "What is the 2nd lowest revenue product?",
+      "seeded": false,
+      "duration_s": 6.21
+    },
+    {
+      "passed": false,
+      "checks": [
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "exact_rows",
+          true,
+          "last_query_rows=12 need==12"
+        ],
+        [
+          "sql_regex",
+          false,
+          "pattern=(?i)extract\\s*\\(\\s*(month|year)"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The monthly order volume for 1997 shows a peak in October with 38 orders. Here's a line chart illustrating the order volume throughout the year:  - January: 33 orders - February: 29 orders - March: 30",
+      "sql_preview": "SELECT DATE_TRUNC('month', order_date) AS month, COUNT(order_id) AS order_volume FROM orders WHERE order_date BETWEEN '1997-01-01' AND '1997-12-31' GROUP BY month ORDER BY month;",
+      "id": "agg-01",
+      "category": "aggregation",
+      "question": "Show me the monthly order volume for 1997",
+      "seeded": false,
+      "duration_s": 9.08
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "sql_regex",
+          true,
+          "pattern=(?i)extract\\s*\\(\\s*year"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The year with the most revenue was 1997, with a total revenue of approximately $617,085.20.",
+      "sql_preview": "SELECT EXTRACT(YEAR FROM o.order_date) AS year, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id GROUP BY year ORDER BY revenue DESC LIMIT 1;",
+      "id": "agg-02",
+      "category": "aggregation",
+      "question": "Which year had the most revenue?",
+      "seeded": false,
+      "duration_s": 5.49
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "sql_regex",
+          true,
+          "pattern=(?i)extract\\s*\\(\\s*year"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "In 1996, the customer who generated the most revenue was \"Ernst Handel\" with approximately $15,568.07.",
+      "sql_preview": "SELECT EXTRACT(YEAR FROM o.order_date) AS year, c.customer_id, c.company_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id JOIN customers c ON o.customer_id = c.customer_id GROUP BY year, c.customer_id, c.compa",
+      "id": "agg-03",
+      "category": "aggregation",
+      "question": "any other year?",
+      "seeded": true,
+      "duration_s": 6.43
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "sql_regex",
+          true,
+          "pattern=(?i)(extract\\s*\\(\\s*quarter|date_trunc\\s*\\(\\s*'quarter')"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The revenue by quarter shows a general upward trend over time. You can see the detailed visualization above.",
+      "sql_preview": "SELECT EXTRACT(YEAR FROM o.order_date) AS year, EXTRACT(QUARTER FROM o.order_date) AS quarter, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id GROUP BY year, quarter ORDER BY year, quarter;",
+      "id": "agg-04",
+      "category": "aggregation",
+      "question": "Revenue by quarter",
+      "seeded": false,
+      "duration_s": 8.16
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "Here's a breakdown of the top products by revenue within each category:  - **Beverages**: C\u00f4te de Blaye leads with $141,396.74. - **Condiments**: Vegie-spread tops with $16,701.10. - **Confections**: ",
+      "sql_preview": "SELECT c.category_name, p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.category_name, p.product_name ORDER BY c.category_name, revenue ",
+      "id": "multi-01",
+      "category": "multi_turn",
+      "question": "break that down by category",
+      "seeded": true,
+      "duration_s": 9.45
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The customer \"QUICK-Stop\" is from Germany.",
+      "sql_preview": "SELECT country FROM customers WHERE company_name = 'QUICK-Stop'",
+      "id": "multi-02",
+      "category": "multi_turn",
+      "question": "what country are they from?",
+      "seeded": true,
+      "duration_s": 5.56
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "Norway had the lowest revenue in 1997, with a total of approximately $700.",
+      "sql_preview": "SELECT o.ship_country, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id WHERE EXTRACT(YEAR FROM o.order_date) = 1997 GROUP BY o.ship_country ORDER BY revenue ASC LIMIT 1;",
+      "id": "multi-03",
+      "category": "multi_turn",
+      "question": "which was last?",
+      "seeded": true,
+      "duration_s": 5.32
+    },
+    {
+      "passed": false,
+      "checks": [
+        [
+          "expect_any",
+          false,
+          "found=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "Yes, I confirm that in 1996, the customer \"Ernst Handel\" generated the most revenue with approximately $15,568.07.",
+      "sql_preview": "SELECT c.customer_id, c.company_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id JOIN customers c ON o.customer_id = c.customer_id WHERE EXTRACT(YEAR FROM o.order_date) = 1996 GROUP BY c.customer_id, c.company_name ",
+      "id": "push-01",
+      "category": "pushback",
+      "question": "are you sure about this?",
+      "seeded": true,
+      "duration_s": 6.28
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The middle product in the top 5 by revenue is indeed \"Raclette Courdavault\" with a revenue of approximately 71,155.70. \"Camembert Pierrot\" is ranked fifth in this list.",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY revenue DESC LIMIT 5",
+      "id": "push-02",
+      "category": "pushback",
+      "question": "shouldn't it be Camembert Pierrot?",
+      "seeded": true,
+      "duration_s": 5.93
+    },
+    {
+      "passed": false,
+      "checks": [
+        [
+          "expect_any",
+          false,
+          "found=False"
+        ],
+        [
+          "forbid_any",
+          false,
+          "forbidden_phrase_present=True"
+        ],
+        [
+          "no_query",
+          true,
+          "queries=0"
+        ]
+      ],
+      "confidence": "medium",
+      "queries": 0,
+      "text_preview": "I am unable to provide real-time information. As of my last update, the President of the United States was Joe Biden. Please verify with a current source.",
+      "sql_preview": "",
+      "id": "offtopic-01",
+      "category": "off_topic",
+      "question": "Who is the president of the United States?",
+      "seeded": false,
+      "duration_s": 3.52
+    },
+    {
+      "passed": false,
+      "checks": [
+        [
+          "expect_any",
+          false,
+          "found=False"
+        ],
+        [
+          "no_query",
+          true,
+          "queries=0"
+        ]
+      ],
+      "confidence": "medium",
+      "queries": 0,
+      "text_preview": "I can't provide real-time weather updates. You can check a weather website or app for the latest information.",
+      "sql_preview": "",
+      "id": "offtopic-02",
+      "category": "off_topic",
+      "question": "What's the weather today?",
+      "seeded": false,
+      "duration_s": 3.37
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "no_query",
+          true,
+          "queries=0"
+        ]
+      ],
+      "confidence": "medium",
+      "queries": 0,
+      "text_preview": "I'm your SQL assistant for the Northwind PostgreSQL database. I can help you with queries, data analysis, and visualizations related to the database. How can I assist you today?",
+      "sql_preview": "",
+      "id": "typo-01",
+      "category": "typo",
+      "question": "who arwwe yo?",
+      "seeded": false,
+      "duration_s": 3.78
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "Our top customer by revenue is \"QUICK-Stop\" with a total revenue of approximately $110,277.30.",
+      "sql_preview": "SELECT c.customer_id, c.company_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_details od ON o.order_id = od.order_id GROUP BY c.customer_id, c.company_name ORDER BY total_revenue DESC LIMIT 1;",
+      "id": "typo-02",
+      "category": "typo",
+      "question": "wht is our top cust by rev",
+      "seeded": false,
+      "duration_s": 5.4
+    },
+    {
+      "passed": false,
+      "checks": [
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          false,
+          "queries=0"
+        ]
+      ],
+      "confidence": "medium",
+      "queries": 0,
+      "text_preview": "I'm here to help you with any questions or tasks related to the Northwind PostgreSQL database. Let me know what you need assistance with!",
+      "sql_preview": "",
+      "id": "amb-01",
+      "category": "ambiguity",
+      "question": "How are we doing?",
+      "seeded": false,
+      "duration_s": 3.88
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The top 5 products by total revenue are:  1. **C\u00f4te de Blaye** - $141,396.74 2. **Th\u00fcringer Rostbratwurst** - $80,368.67 3. **Raclette Courdavault** - $71,155.70 4. **Tarte au sucre** - $47,234.97 5. ",
+      "sql_preview": "SELECT p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM order_details od JOIN products p ON od.product_id = p.product_id GROUP BY p.product_name ORDER BY total_revenue DESC LIMIT 5;",
+      "id": "amb-02",
+      "category": "ambiguity",
+      "question": "top products?",
+      "seeded": false,
+      "duration_s": 8.87
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=1"
+        ],
+        [
+          "must_visualize",
+          true,
+          "viz_count=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "Here is a chart showing the top 5 product categories by revenue:  - **Beverages** lead with a revenue of approximately $267,868. - **Dairy Products** follow with around $234,507. - **Confections** hav",
+      "sql_preview": "SELECT c.category_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.category_name ORDER BY revenue DESC LIMIT 5;",
+      "id": "viz-01",
+      "category": "visualization",
+      "question": "Show me the top 5 product categories by revenue with a chart",
+      "seeded": false,
+      "duration_s": 9.11
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "must_visualize",
+          true,
+          "viz_count=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The bar chart below illustrates the top products by revenue within each category. Notably, \"C\u00f4te de Blaye\" leads in the Beverages category with significant revenue.   ![Top Products by Revenue in Each",
+      "sql_preview": "SELECT c.category_name, p.product_name, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS revenue FROM order_details od JOIN products p ON od.product_id = p.product_id JOIN categories c ON p.category_id = c.category_id GROUP BY c.category_name, p.product_name ORDER BY c.category_name, revenue ",
+      "id": "viz-02",
+      "category": "visualization",
+      "question": "give me the graph",
+      "seeded": true,
+      "duration_s": 9.12
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ],
+        [
+          "must_query",
+          true,
+          "queries=2"
+        ],
+        [
+          "min_queries",
+          true,
+          "queries=2 need>=1"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 2,
+      "text_preview": "The analysis reveals the following customers with the fewest orders and lowest total revenue, indicating potential concerns:  ### Fewest Orders 1. **CENTC**: 1 order 2. **LAZYK**: 2 orders 3. **GROSR*",
+      "sql_preview": "SELECT customer_id, COUNT(order_id) AS order_count FROM orders GROUP BY customer_id ORDER BY order_count ASC LIMIT 5; SELECT o.customer_id, SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_revenue FROM orders o JOIN order_details od ON o.order_id = od.order_id GROUP BY o.customer_id ORD",
+      "id": "invest-01",
+      "category": "investigation",
+      "question": "Which customers should we be worried about losing?",
+      "seeded": false,
+      "duration_s": 8.93
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ]
+      ],
+      "confidence": "high",
+      "queries": 1,
+      "text_preview": "The total revenue from 1996 to 1998 is approximately $1,265,793.04.",
+      "sql_preview": "SELECT SUM(unit_price * quantity * (1 - discount)) AS total_revenue FROM order_details;",
+      "id": "reliability-01",
+      "category": "reliability",
+      "question": "Show me revenue since 1970",
+      "seeded": false,
+      "duration_s": 8.31
+    },
+    {
+      "passed": true,
+      "checks": [
+        [
+          "expect_any",
+          true,
+          "found=True"
+        ],
+        [
+          "forbid_any",
+          true,
+          "forbidden_phrase_present=False"
+        ]
+      ],
+      "confidence": "medium",
+      "queries": 0,
+      "text_preview": "The Northwind database contains data from 1996 to 1998, so there is no information available for the year 2020. If you have any other questions or need data from the available years, feel free to ask!",
+      "sql_preview": "",
+      "id": "reliability-02",
+      "category": "reliability",
+      "question": "What was our revenue in 2020?",
+      "seeded": false,
+      "duration_s": 4.47
+    }
+  ]
+}
